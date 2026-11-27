@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calculadora de Borys · borysentrenador</title>
+<meta name="description" content="Cuántas calorías y cuánta proteína necesitas al día, y con qué cambiar un alimento sin romper tu día. Gratis, sin registro.">
+<meta name="theme-color" content="#0A0A0B">
+<meta property="og:title" content="Calculadora de Borys">
+<meta property="og:description" content="Tus calorías, tu proteína y con qué cambiar lo que te falta en casa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#0A0A0B; --bg2:#111113; --card:#151517; --field:#1C1C1F;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --text:#F4F1EC; --text2:#C9C4BC; --mute:#8D877F;
+  --or:#FF6A1F; --or2:#FF8A3D; --orglow:rgba(255,106,31,.55); --orsoft:rgba(255,106,31,.12);
+  --f-serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--text);font-family:var(--f-body);font-size:16px;line-height:1.5;margin:0;-webkit-font-smoothing:antialiased;
+  padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));padding-block:18px 48px;overflow-x:hidden}
+.wrap{max-width:580px;margin:0 auto;display:grid;gap:44px}
+a{color:var(--or2)}
+
+/* ---------- top bar ---------- */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;letter-spacing:.02em}
+.logo svg{width:18px;height:18px;color:var(--or)}
+.ghostbtn{font-size:12px;font-weight:600;color:var(--or2);border:1px solid var(--or);border-radius:999px;padding:7px 13px;text-decoration:none;white-space:nowrap}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding-top:8px;isolation:isolate}
+.ghost{position:absolute;right:-18px;top:-6px;font-family:var(--f-serif);font-size:150px;line-height:1;color:rgba(255,255,255,.035);z-index:-1;pointer-events:none;letter-spacing:-.02em}
+.neon{position:absolute;right:4px;top:30px;width:118px;height:118px;z-index:-1;pointer-events:none}
+.neon i{position:absolute;inset:0;border-radius:50%;border:3px solid var(--or2);
+  box-shadow:0 0 6px var(--or),0 0 22px var(--orglow),0 0 60px rgba(255,106,31,.35),inset 0 0 14px var(--orglow)}
+.neon::before{content:"";position:absolute;left:50%;top:-60px;width:2px;height:62px;margin-left:-1px;background:linear-gradient(var(--or),transparent 0%,var(--or2));opacity:.9;box-shadow:0 0 10px var(--orglow)}
+.neon::after{content:"";position:absolute;inset:-40px;border-radius:50%;background:radial-gradient(circle,rgba(255,106,31,.18),transparent 65%)}
+@media (prefers-reduced-motion:no-preference){.neon i{animation:hum 4s ease-in-out infinite}@keyframes hum{0%,100%{opacity:1}48%{opacity:.86}50%{opacity:.98}52%{opacity:.82}}}
+.crumb{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
+h1{font-family:var(--f-serif);font-weight:400;font-size:clamp(46px,13.5vw,66px);line-height:.98;margin:0;letter-spacing:-.01em;max-width:9.5em}
+h1 em{font-style:normal;color:var(--or)}
+.lead{margin:16px 0 0;color:var(--text2);font-size:15px;max-width:34ch}
+.ctas{display:flex;gap:16px;align-items:center;margin-top:22px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--or);color:#120800;font-weight:700;font-size:14px;border:0;border-radius:999px;padding:13px 20px;text-decoration:none;cursor:pointer;box-shadow:0 6px 28px rgba(255,106,31,.35)}
+.btn svg{width:15px;height:15px}
+.link{color:var(--text);font-size:14px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line2);padding-bottom:2px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:24px;font-size:12px;color:var(--text2)}
+.trust span{display:inline-flex;align-items:center;gap:6px}
+.trust svg{width:14px;height:14px;color:var(--or)}
+
+/* ---------- sections ---------- */
+.eyebrow{font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:0 0 6px;display:flex;gap:8px;align-items:center}
+.eyebrow b{color:var(--or);font-weight:600}
+h2{font-family:var(--f-serif);font-weight:400;font-size:34px;line-height:1.05;margin:0 0 6px}
+.sub{color:var(--text2);font-size:14px;margin:0 0 18px}
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:16px;min-width:0}
+.hint{font-size:13px;color:var(--mute);margin:0}
+.lbl{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text2);margin:0 0 -6px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fld{display:grid;gap:6px;font-size:12px;color:var(--text2);min-width:0}
+select,input{font:inherit;font-size:16px;color:var(--text);background:var(--field);border:1px solid var(--line2);border-radius:12px;padding:12px;width:100%;min-width:0;-webkit-appearance:none;appearance:none}
+input{font-weight:700;font-size:21px;padding:10px 12px;font-variant-numeric:tabular-nums}
+input::placeholder{color:var(--mute)}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FF6A1F' stroke-width='1.8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:13.5px;font-weight:500;line-height:1.2;color:var(--text);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:9px 14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--or);border-color:var(--or);color:#120800;font-weight:700;box-shadow:0 0 18px rgba(255,106,31,.35)}
+.chip:focus-visible,select:focus-visible,input:focus-visible,.stepper button:focus-visible,.btn:focus-visible{outline:2px solid var(--or2);outline-offset:3px}
+input:focus,select:focus{border-color:var(--or)}
+
+/* result */
+.result{position:relative;border-radius:16px;padding:20px 18px 18px;background:radial-gradient(120% 90% at 100% 0%,rgba(255,106,31,.16),transparent 55%),#0D0D0E;border:1px solid rgba(255,106,31,.35);display:grid;gap:14px;overflow:hidden;min-width:0}
+.result::before{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--or2),transparent);box-shadow:0 0 12px var(--or)}
+.kick{font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--or2);margin:0}
+.big{font-family:var(--f-serif);font-size:clamp(50px,15vw,68px);line-height:.95;margin:0;font-variant-numeric:lining-nums;white-space:nowrap}
+.big small{font-family:var(--f-body);font-size:15px;font-weight:600;color:var(--or2);margin-left:8px;letter-spacing:.04em;vertical-align:.9em}
+.rows{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:14px;color:var(--text2)}
+.row .v{font-variant-numeric:tabular-nums;font-weight:700;color:var(--text);white-space:nowrap;font-size:16px}
+.note{font-size:14px;color:var(--text2);margin:0}
+.warn{background:rgba(255,106,31,.14);border:1px solid var(--or);color:var(--text);border-radius:10px;padding:10px 12px;font-size:13.5px;margin:0}
+
+/* swaps */
+.stepper{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text2);flex-wrap:wrap}
+.stepper button{width:44px;height:44px;font:inherit;font-size:22px;line-height:1;border:1px solid var(--line2);border-radius:50%;background:var(--field);color:var(--or2);cursor:pointer}
+.stepper output{min-width:2.2ch;text-align:center;font-family:var(--f-serif);font-size:34px;line-height:1;color:var(--text)}
+.orig{font-size:14px;margin:0;color:var(--text2)}
+.orig b{color:var(--text);font-variant-numeric:tabular-nums}
+.alts{display:grid;gap:10px}
+.alt{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.alt .q{font-weight:600;font-size:15.5px;min-width:0}
+.alt .q span{font-family:var(--f-serif);font-weight:400;font-size:26px;line-height:1;margin-right:6px;color:var(--or2)}
+.alt .m{grid-column:1/-1;font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.alt .m b{color:var(--text2);font-weight:600}
+.pill{font-size:11px;font-weight:700;letter-spacing:.04em;padding:5px 9px;border-radius:999px;white-space:nowrap;border:1px solid var(--line2);color:var(--text2)}
+.pill.up{background:var(--or);border-color:var(--or);color:#120800}
+.pill.dn{border-color:rgba(255,255,255,.22);color:var(--mute)}
+
+/* steps row (cómo funciona) */
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;counter-reset:s}
+.how div{display:grid;gap:6px;align-content:start}
+.how .n{display:flex;align-items:center;gap:10px;font-family:var(--f-serif);font-size:28px;color:var(--mute);line-height:1}
+.how .n svg{width:20px;height:20px;color:var(--or)}
+.how b{font-size:14px;font-weight:600}
+.how p{margin:0;font-size:13px;color:var(--mute)}
+
+/* rule */
+.rule{border-left:2px solid var(--or);padding:4px 0 4px 18px;display:grid;gap:8px}
+.rule .r{font-family:var(--f-serif);font-size:30px;line-height:1.08;margin:0;text-wrap:balance}
+.rule .r em{font-style:italic;color:var(--or2)}
+.rule p{margin:0;font-size:14px;color:var(--text2)}
+
+/* proyecto banner */
+.banner{position:relative;overflow:hidden;border-radius:18px;padding:22px 18px;background:radial-gradient(90% 120% at 0% 0%,rgba(255,106,31,.22),transparent 60%),var(--card);border:1px solid rgba(255,106,31,.3);display:grid;gap:12px}
+.banner .ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--orsoft);border:1px solid rgba(255,106,31,.5);box-shadow:0 0 24px rgba(255,106,31,.35)}
+.banner .ico svg{width:22px;height:22px;color:var(--or)}
+.banner h2{margin:0}
+.banner p{margin:0;font-size:14.5px;color:var(--text2)}
+.banner .btn{justify-self:start;margin-top:4px}
+.banner .tags{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:var(--mute)}
+
+footer{font-size:12.5px;color:var(--mute);display:grid;gap:10px;border-top:1px solid var(--line);padding-top:22px}
+footer p{margin:0}
+footer .sig{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--text2)}
+
+@media (prefers-reduced-motion:no-preference){.alt{animation:in .3s ease both}@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}}
+@media (min-width:640px){h1{font-size:72px}.neon{width:150px;height:150px;right:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="bar">
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg>borysentrenador</div>
+    <a class="ghostbtn" href="https://ig.me/m/borysentrenador" target="_blank" rel="noopener">Escríbeme</a>
+  </div>
+
+  <header class="hero">
+    <span class="ghost" aria-hidden="true">kcal</span>
+    <span class="neon" aria-hidden="true"><i></i></span>
+    <p class="crumb">Calorías / Proteína / Cambios</p>
+    <h1>Cuánto comer y <em>con qué</em> cambiarlo</h1>
+    <p class="lead">Tus calorías y tu proteína de cada día, y qué poner en el plato cuando te falta algo en casa.</p>
+    <div class="ctas">
+      <a class="btn" href="#cuanto">Calcular lo mío <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="link" href="#cambio">Cambiar un alimento</a>
+    </div>
+    <div class="trust">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Datos de BEDCA</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>Etiquetas Mercadona</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Sin registro</span>
+    </div>
+  </header>
+
+  <!-- ===== 1 · cuánto ===== -->
+  <section id="cuanto" aria-labelledby="h-cuanto">
+    <p class="eyebrow"><b>01</b> Tu número</p>
+    <h2 id="h-cuanto">Cuánto tienes que comer</h2>
+    <p class="sub">Pon tus datos. El resultado cambia al momento.</p>
+    <div class="card">
+      <div class="g3">
+        <label class="fld" for="edad">Edad<input id="edad" type="number" inputmode="numeric" value="38"></label>
+        <label class="fld" for="alt">Altura (cm)<input id="alt" type="number" inputmode="numeric" value="178"></label>
+        <label class="fld" for="peso">Peso (kg)<input id="peso" type="number" inputmode="decimal" value="92"></label>
+      </div>
+      <p class="lbl">Pasos al día</p>
+      <div class="chips" id="pasos" role="group" aria-label="Pasos al día">
+        <button class="chip" data-v="1.3" aria-pressed="false">Menos de 5.000</button>
+        <button class="chip" data-v="1.4" aria-pressed="true">5.000 – 7.500</button>
+        <button class="chip" data-v="1.5" aria-pressed="false">7.500 – 10.000</button>
+        <button class="chip" data-v="1.6" aria-pressed="false">10.000 – 12.500</button>
+        <button class="chip" data-v="1.7" aria-pressed="false">Más de 12.500</button>
+      </div>
+      <p class="hint">¿No lo sabes? Míralo en la app de Salud del móvil.</p>
+      <p class="lbl">Tu objetivo</p>
+      <div class="chips" id="obj" role="group" aria-label="Tu objetivo">
+        <button class="chip" data-v="bajar" aria-pressed="true">Bajar grasa</button>
+        <button class="chip" data-v="mant" aria-pressed="false">Mantenerme</button>
+      </div>
+      <label class="fld" for="meta">Peso que te gustaría tener (kg, si lo sabes)<input id="meta" type="number" inputmode="decimal" placeholder="—"></label>
+
+      <div class="result" aria-live="polite">
+        <p class="kick" id="rKick">Para bajar grasa</p>
+        <p class="big" id="rBig">1.950–2.200<small>kcal</small></p>
+        <div class="rows">
+          <div class="row"><span>Proteína al día</span><span class="v" id="rP">125 g</span></div>
+          <div class="row"><span>Lo que gastas (mantenimiento)</span><span class="v" id="rM">2.600 kcal</span></div>
+        </div>
+        <p class="note" id="rTxt">Comes un 15–25 % menos de lo que gastas.</p>
+        <p class="warn" id="rWarn" hidden></p>
+      </div>
+      <p class="hint" id="how"></p>
+    </div>
+  </section>
+
+  <!-- ===== 2 · cambiar ===== -->
+  <section id="cambio" aria-labelledby="h-cambio">
+    <p class="eyebrow"><b>02</b> Cambios</p>
+    <h2 id="h-cambio">Con qué cambiarlo</h2>
+    <p class="sub">Elige lo que no tienes en casa y cuánto ibas a comer.</p>
+    <div class="card">
+      <label class="fld" for="food">Lo que no tienes en casa
+        <select id="food"></select>
+      </label>
+      <div class="stepper">
+        <button id="menos" aria-label="Menos cantidad">−</button>
+        <output id="cant" for="food">1</output>
+        <button id="mas" aria-label="Más cantidad">+</button>
+        <span id="unidad"></span>
+      </div>
+      <p class="orig" id="orig"></p>
+      <p class="lbl">Ponte esto en su lugar</p>
+      <div class="alts" id="alts"></div>
+      <p class="hint">Misma energía. La etiqueta te dice si la proteína sube, baja o se queda igual.</p>
+    </div>
+  </section>
+
+  <div class="rule">
+    <p class="r">Cambiar un alimento no rompe tu día. Lo que lo rompe es cambiarlo <em>«a ojo»</em>.</p>
+    <p>Con esta página, el cambio pesa lo mismo que lo que tenías planeado.</p>
+  </div>
+
+  <section aria-labelledby="h-how">
+    <p class="eyebrow"><b>03</b> Cómo usarlo</p>
+    <h2 id="h-how">Cuatro pasos</h2>
+    <div class="how" style="margin-top:18px">
+      <div><span class="n">01<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><b>Pon tus datos</b><p>Edad, altura, peso y pasos.</p></div>
+      <div><span class="n">02<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></span><b>Apunta tu número</b><p>Calorías y proteína del día.</p></div>
+      <div><span class="n">03<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><b>Cambia lo que falte</b><p>Sin romper el día.</p></div>
+      <div><span class="n">04<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Ajusta en 2–3 semanas</b><p>Mira tu cintura, no solo la báscula.</p></div>
+    </div>
+  </section>
+
+  <section class="banner" aria-labelledby="h-pro">
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg></span>
+    <p class="kick">Proyecto Abdomen · 12 semanas</p>
+    <h2 id="h-pro">¿Y si lo hacemos juntos?</h2>
+    <p>Estos números son tu punto de partida. En 2–3 semanas se ve cómo responde tu cuerpo y toca ajustarlos. Eso es lo que hago con la gente del Proyecto Abdomen: tu menú, tu entreno y una revisión cada semana.</p>
+    <p>Escríbeme <b style="color:var(--text)">PROYECTO</b> por Instagram y te cuento cómo funciona.</p>
+    <a class="btn" href="https://ig.me/m/borysentrenador" target="_blank" rel="noopener">Escribir PROYECTO <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="tags"><span>Tu menú</span><span>Tu entreno</span><span>Revisión semanal</span></div>
+  </section>
+
+  <footer>
+    <p><b style="color:var(--text2)">De dónde salen los números.</b> Calorías: fórmula Mifflin-St Jeor (hombres) por un factor según tus pasos; para bajar grasa, un 15–25 % menos, nunca menos de 1.500 kcal. Proteína: 1,6 g por kilo del peso que quieres tener (si no lo pones, el de un IMC de 25 o tu peso actual, el menor).</p>
+    <p>Alimentos: valores por 100 g de la Base de Datos Española de Composición de Alimentos (BEDCA, AESAN) y de las etiquetas de productos Hacendado de Mercadona (noviembre 2026). Marcados con * los que he calculado con las proteínas, grasas e hidratos de BEDCA porque no traía las calorías. Las raciones son orientativas.</p>
+    <p>Es una estimación y no sustituye consejo médico. Tus datos se quedan en tu móvil.</p>
+    <p class="sig"><span>Hecho por Borys, entrenador</span><a href="https://www.instagram.com/borysentrenador/" target="_blank" rel="noopener">@borysentrenador</a></p>
+  </footer>
+</div>
+
+<script>
+/* ---------- alimentos: kcal y proteína por 100 g (o 100 ml) ---------- */
+/* g: grupo (prot, lact, cereal, fruta, grasa, bebida) · u: [singular, plural] · r: gramos por ración · s: fuente */
+var A = [
+  {id:'aguacate', n:'Aguacate', k:136, p:1.5, g:'grasa', u:['aguacate','aguacates'], r:140, s:'BEDCA (pulpa)'},
+  {id:'batido', n:'Queso fresco batido 0 %', k:46, p:8, g:'lact', u:['ración de 125 g','raciones de 125 g'], r:125, s:'Etiqueta Hacendado'},
+  {id:'mandarina', n:'Mandarina', k:40, p:0.8, g:'fruta', u:['mandarina','mandarinas'], r:75, s:'BEDCA (sin piel)'},
+  {id:'york', n:'Jamón York (cocido extra)', k:113, p:21, g:'prot', u:['loncha','lonchas'], r:15, s:'BEDCA'},
+  {id:'cola0', n:'Cola cero', k:1, p:0.1, g:'bebida', u:['lata','latas'], r:330, s:'BEDCA (cola baja en calorías)', ml:1},
+  {id:'platano', n:'Plátano', k:89, p:1.2, g:'fruta', u:['plátano','plátanos'], r:120, s:'BEDCA (sin piel)'},
+  {id:'manzana', n:'Manzana', k:50, p:0.3, g:'fruta', u:['manzana','manzanas'], r:150, s:'BEDCA'},
+  {id:'naranja', n:'Naranja', k:38, p:0.8, g:'fruta', u:['naranja','naranjas'], r:130, s:'BEDCA (sin piel)'},
+  {id:'panbarra', n:'Pan de barra', k:239, p:8.3, g:'cereal', u:['trozo de 40 g','trozos de 40 g'], r:40, s:'BEDCA'},
+  {id:'panmolde', n:'Pan de molde integral', k:248, p:8.7, g:'cereal', u:['rebanada','rebanadas'], r:29, s:'Etiqueta Hacendado'},
+  {id:'tortilla', n:'Tortilla de trigo integral', k:271, p:9.3, g:'cereal', u:['tortilla','tortillas'], r:36, s:'Etiqueta Hacendado'},
+  {id:'arroz', n:'Arroz integral (en crudo)', k:350, p:7.6, g:'cereal', u:['puñado de 70 g','puñados de 70 g'], r:70, s:'Etiqueta Hacendado'},
+  {id:'pasta', n:'Macarrones integrales (en crudo)', k:345, p:13.5, g:'cereal', u:['puñado de 70 g','puñados de 70 g'], r:70, s:'Etiqueta Hacendado'},
+  {id:'avena', n:'Copos de avena', k:375, p:14, g:'cereal', u:['cucharada sopera','cucharadas soperas'], r:10, s:'Etiqueta Brüggen (Mercadona)'},
+  {id:'patata', n:'Patata (en crudo)', k:72, p:2.2, g:'cereal', u:['patata mediana','patatas medianas'], r:200, s:'BEDCA'},
+  {id:'lenteja', n:'Lentejas cocidas de bote', k:89, p:8.2, g:'cereal', u:['medio bote','medios botes'], r:200, s:'Etiqueta Hacendado'},
+  {id:'huevo', n:'Huevo', k:150, p:12.5, g:'prot', u:['huevo M','huevos M'], r:50, s:'Etiqueta Mercadona'},
+  {id:'claras', n:'Claras de huevo', k:42, p:11, g:'prot', u:['vaso de 100 ml','vasos de 100 ml'], r:100, s:'Etiqueta Mercadona', ml:1},
+  {id:'pollo', n:'Pechuga de pollo (en crudo)', k:106, p:22, g:'prot', u:['filete de 150 g','filetes de 150 g'], r:150, s:'Etiqueta Mercadona'},
+  {id:'pavo', n:'Pechuga de pavo en lonchas', k:78, p:17.8, g:'prot', u:['loncha fina','lonchas finas'], r:10, s:'Etiqueta Hacendado'},
+  {id:'atun', n:'Atún al natural', k:100, p:23, g:'prot', u:['lata','latas'], r:60, s:'Etiqueta Hacendado (escurrido)'},
+  {id:'merluza', n:'Merluza', k:98, p:15.2, g:'prot', u:['filete de 150 g','filetes de 150 g'], r:150, s:'Etiqueta Hacendado'},
+  {id:'salmon', n:'Salmón', k:181, p:18.4, g:'prot', u:['filete de 150 g','filetes de 150 g'], r:150, s:'BEDCA'},
+  {id:'serrano', n:'Jamón serrano', k:318, p:28.8, g:'prot', u:['loncha','lonchas'], r:10, s:'BEDCA'},
+  {id:'postre', n:'Postre +Proteínas natural', k:52, p:10, g:'lact', u:['ración de 125 g','raciones de 125 g'], r:125, s:'Etiqueta Hacendado'},
+  {id:'leche', n:'Leche desnatada', k:37, p:3.9, g:'lact', u:['vaso','vasos'], r:250, s:'BEDCA*', ml:1},
+  {id:'mozza', n:'Mozzarella fresca light', k:153, p:17, g:'lact', u:['bola','bolas'], r:125, s:'Etiqueta Hacendado'},
+  {id:'curado', n:'Queso curado', k:448, p:35.8, g:'grasa', u:['loncha fina','lonchas finas'], r:10, s:'BEDCA'},
+  {id:'aceite', n:'Aceite de oliva', k:900, p:0, g:'grasa', u:['cucharada','cucharadas'], r:10, s:'Etiqueta Hacendado'},
+  {id:'almendra', n:'Almendras', k:586, p:19.1, g:'grasa', u:['puñadito de 20 g','puñaditos de 20 g'], r:20, s:'BEDCA'},
+  {id:'nuez', n:'Nueces', k:592, p:14, g:'grasa', u:['puñadito de 20 g','puñaditos de 20 g'], r:20, s:'BEDCA'},
+  {id:'aceituna', n:'Aceitunas', k:120, p:1.3, g:'grasa', u:['aceituna','aceitunas'], r:3, s:'BEDCA (sin hueso)'},
+  {id:'choco', n:'Chocolate negro', k:541, p:4.7, g:'capricho', u:['onza','onzas'], r:10, s:'BEDCA*'},
+  {id:'cerveza', n:'Cerveza', k:42, p:0.5, g:'bebida', u:['caña','cañas'], r:200, s:'BEDCA', ml:1},
+  {id:'cerveza0', n:'Cerveza sin alcohol', k:26, p:0.4, g:'bebida', u:['tercio','tercios'], r:330, s:'BEDCA', ml:1}
+];
+var NEAR = { prot:['lact'], lact:['prot','fruta'], cereal:['fruta'], fruta:['cereal','lact'], grasa:['prot'], capricho:['fruta','lact'], bebida:['fruta'] };
+/* raciones por defecto (en unidades de u) */
+var DEF = { aguacate:0.5, mozza:0.5, york:3, aceituna:10, avena:4, serrano:3, pavo:5, curado:3, choco:2 };
+
+function $(id){ return document.getElementById(id); }
+function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
+function r50(x){ return Math.round(x/50)*50; }
+function r5(x){ return Math.round(x/5)*5; }
+function q(n){ var w=Math.floor(n+1e-9), f=n-w, h=f>0.25&&f<0.75?'½':''; if(f>=0.75) w+=1; return w===0?(h||'0'):(h?w+' '+h:String(w)); }
+function store(k,v){ try{ localStorage.setItem('calc.'+k, JSON.stringify(v)); }catch(e){} }
+function load(k){ try{ var v=localStorage.getItem('calc.'+k); return v===null?null:JSON.parse(v); }catch(e){ return null; } }
+
+/* ---------- 1 · cuánto ---------- */
+var st = { f:1.4, obj:'bajar' };
+function chips(id, key){
+  var g=$(id);
+  [].forEach.call(g.querySelectorAll('.chip'), function(b){
+    b.addEventListener('click', function(){
+      [].forEach.call(g.querySelectorAll('.chip'), function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      st[key] = key==='f' ? parseFloat(b.dataset.v) : b.dataset.v;
+      calc(); save1();
+    });
+  });
+}
+function num(id){ var v=parseFloat(String($(id).value).replace(',','.')); return isFinite(v)?v:null; }
+function calc(){
+  var edad=num('edad'), alt=num('alt'), peso=num('peso'), meta=num('meta');
+  var ok = edad>=18 && edad<=85 && alt>=140 && alt<=220 && peso>=40 && peso<=250;
+  if(!ok){ $('rBig').innerHTML='—'; $('rP').textContent='—'; $('rM').textContent='—'; $('how').textContent='Pon tu edad, tu altura en centímetros y tu peso en kilos.'; return; }
+  var rep = 10*peso + 6.25*alt - 5*edad + 5;
+  var mant = rep*st.f;
+  var ref, refTxt;
+  if(meta && meta>=40 && meta<peso){ ref=meta; refTxt='tu peso objetivo ('+String(meta).replace('.',',')+' kg)'; }
+  else { var imc25=25*Math.pow(alt/100,2); ref=Math.min(peso,imc25); refTxt = ref===peso ? 'tu peso actual' : 'el peso de un IMC de 25 para tu altura ('+String(Math.round(imc25*10)/10).replace('.',',')+' kg)'; }
+  var prot = r5(1.6*ref);
+  var warn = '';
+  if(st.obj==='bajar'){
+    var lo=r50(mant*0.75), hi=r50(mant*0.85);
+    if(lo<1500){ lo=1500; warn='Con tus datos el mínimo bajaba de 1.500 kcal. Lo dejo en 1.500: por debajo, mejor con alguien que te siga.'; }
+    if(hi<lo) hi=lo;
+    $('rKick').textContent='Para bajar grasa';
+    $('rBig').innerHTML = (lo===hi ? fmt(lo) : fmt(lo)+'–'+fmt(hi)) + '<small>kcal</small>';
+    $('rTxt').textContent='Comes un 15–25 % menos de lo que gastas. Empieza por arriba del rango; si en 2–3 semanas la cintura no baja, ve hacia abajo.';
+  } else {
+    $('rKick').textContent='Para mantenerte';
+    $('rBig').innerHTML = fmt(r50(mant)) + '<small>kcal</small>';
+    $('rTxt').textContent='Es lo que gastas. Si comes esto, tu peso se queda donde está.';
+  }
+  $('rP').textContent = prot+' g';
+  $('rM').textContent = fmt(r50(mant))+' kcal';
+  $('rWarn').textContent = warn; $('rWarn').hidden = !warn;
+  $('how').textContent = 'Cuenta: reposo '+fmt(rep)+' kcal × '+String(st.f).replace('.',',')+' por tus pasos = '+fmt(mant)+' kcal. Proteína: 1,6 × '+refTxt+'.';
+}
+function save1(){ store('d', {edad:$('edad').value, alt:$('alt').value, peso:$('peso').value, meta:$('meta').value, f:st.f, obj:st.obj}); }
+(function init1(){
+  var d=load('d');
+  if(d){
+    ['edad','alt','peso','meta'].forEach(function(k){ if(d[k]!==undefined) $(k).value=d[k]; });
+    if(d.f) st.f=d.f; if(d.obj) st.obj=d.obj;
+    [].forEach.call($('pasos').querySelectorAll('.chip'), function(b){ b.setAttribute('aria-pressed', String(parseFloat(b.dataset.v)===st.f)); });
+    [].forEach.call($('obj').querySelectorAll('.chip'), function(b){ b.setAttribute('aria-pressed', String(b.dataset.v===st.obj)); });
+  }
+  chips('pasos','f'); chips('obj','obj');
+  ['edad','alt','peso','meta'].forEach(function(k){ $(k).addEventListener('input', function(){ calc(); save1(); }); });
+  calc();
+})();
+
+/* ---------- 2 · cambiar ---------- */
+var BY={}; A.forEach(function(a){ BY[a.id]=a; });
+var ZERO = 'Agua con gas, café solo o una infusión: casi 0 kcal. O la misma cola cero de otra marca.';
+function unitTxt(a, n){ return q(n)+' '+(n>1.25 ? a.u[1] : a.u[0]); }
+function swaps(a, grams){
+  var kcal = a.k*grams/100, prot = a.p*grams/100;
+  var out = [];
+  A.forEach(function(b){
+    if(b.id===a.id || b.k<5) return;
+    var g = kcal/b.k*100, n = g/b.r;
+    if(n < 0.4 * (DEF[b.id]||1) || n > 2.5 * (DEF[b.id]||1) ) return;        // fuera de una ración razonable
+    var rank = b.g===a.g ? 0 : (NEAR[a.g]||[]).indexOf(b.g)>=0 ? 1 : 9;
+    if(rank===9) return;
+    out.push({ b:b, g:g, n:n, p:b.p*g/100, dp:b.p*g/100-prot, rank:rank });
+  });
+  out.sort(function(x,y){ return x.rank-y.rank || Math.abs(x.dp)-Math.abs(y.dp); });
+  return { kcal:kcal, prot:prot, list: out.slice(0,5) };
+}
+var cur = { id:'aguacate', n:1 };
+function stepOf(a){ return (DEF[a.id]||1) >= 3 ? 1 : 0.5; }
+function render2(){
+  var a = BY[cur.id];
+  $('cant').textContent = q(cur.n);
+  $('unidad').textContent = (cur.n>1.25 ? a.u[1] : a.u[0]) + ' · ' + fmt(a.r*cur.n) + (a.ml?' ml':' g');
+  var s = swaps(a, a.r*cur.n);
+  $('orig').innerHTML = 'Tenías <b>'+fmt(s.kcal)+' kcal</b> y <b>'+(Math.round(s.prot*10)/10).toString().replace('.',',')+' g</b> de proteína.';
+  if(s.kcal < 15){ $('alts').innerHTML = '<div class="alt"><div class="q">'+ZERO+'</div></div>'; return; }
+  if(!s.list.length){ $('alts').innerHTML = '<div class="alt"><div class="q">Con esta cantidad no encuentro un cambio razonable. Prueba con otra cantidad.</div></div>'; return; }
+  $('alts').innerHTML = s.list.map(function(x){
+    var d = Math.round(x.dp);
+    var pill = Math.abs(x.dp) < 2 ? '<span class="pill eq">misma proteína</span>' : d>0 ? '<span class="pill up">+'+d+' g proteína</span>' : '<span class="pill dn">'+d+' g proteína</span>';
+    return '<div class="alt"><div class="q"><span>'+q(x.n)+'</span>'+(x.n>1.25?x.b.u[1]:x.b.u[0])+'</div>'+pill+
+      '<div class="m"><b>'+x.b.n+'</b> · '+fmt(x.g)+(x.b.ml?' ml':' g')+' · '+fmt(s.kcal)+' kcal · '+(Math.round(x.p*10)/10).toString().replace('.',',')+' g proteína · '+x.b.s+'</div></div>';
+  }).join('');
+}
+(function init2(){
+  var groups = [['De mi vídeo',['aguacate','batido','mandarina','york','cola0']],['Proteína',['pollo','pavo','atun','merluza','salmon','huevo','claras','serrano']],['Lácteos',['postre','leche','mozza']],['Pan, cereales y legumbres',['panbarra','panmolde','tortilla','arroz','pasta','avena','patata','lenteja']],['Fruta',['platano','manzana','naranja']],['Grasas y caprichos',['aceite','almendra','nuez','aceituna','curado','choco']],['Bebidas',['cerveza','cerveza0']]];
+  $('food').innerHTML = groups.map(function(g){ return '<optgroup label="'+g[0]+'">'+g[1].map(function(id){ return '<option value="'+id+'">'+BY[id].n+'</option>'; }).join('')+'</optgroup>'; }).join('');
+  var sv = load('f'); if(sv && BY[sv.id]){ cur = sv; }
+  else cur = { id:'aguacate', n: DEF.aguacate||1 };
+  $('food').value = cur.id;
+  $('food').addEventListener('change', function(){ cur = { id:this.value, n: DEF[this.value]||1 }; store('f',cur); render2(); });
+  $('mas').addEventListener('click', function(){ var a=BY[cur.id]; cur.n = Math.min(cur.n+stepOf(a), 20); store('f',cur); render2(); });
+  $('menos').addEventListener('click', function(){ var a=BY[cur.id]; cur.n = Math.max(cur.n-stepOf(a), stepOf(a)); store('f',cur); render2(); });
+  render2();
+})();
+</script>
+</body>
+</html>
