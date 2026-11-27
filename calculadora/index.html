@@ -35,9 +35,9 @@ a{color:var(--or2)}
 .ghostbtn{font-size:12px;font-weight:600;color:var(--or2);border:1px solid var(--or);border-radius:999px;padding:7px 13px;text-decoration:none;white-space:nowrap}
 
 /* ---------- hero ---------- */
-.hero{position:relative;padding-top:8px;isolation:isolate}
-.ghost{position:absolute;right:-18px;top:-6px;font-family:var(--f-serif);font-size:150px;line-height:1;color:rgba(255,255,255,.035);z-index:-1;pointer-events:none;letter-spacing:-.02em}
-.neon{position:absolute;right:4px;top:30px;width:118px;height:118px;z-index:-1;pointer-events:none}
+.hero{position:relative;padding-top:96px;isolation:isolate}
+.ghost{position:absolute;right:-18px;top:60px;font-family:var(--f-serif);font-size:150px;line-height:1;color:rgba(255,255,255,.035);z-index:-1;pointer-events:none;letter-spacing:-.02em}
+.neon{position:absolute;right:8px;top:-6px;width:96px;height:96px;z-index:-1;pointer-events:none}
 .neon i{position:absolute;inset:0;border-radius:50%;border:3px solid var(--or2);
   box-shadow:0 0 6px var(--or),0 0 22px var(--orglow),0 0 60px rgba(255,106,31,.35),inset 0 0 14px var(--orglow)}
 .neon::before{content:"";position:absolute;left:50%;top:-60px;width:2px;height:62px;margin-left:-1px;background:linear-gradient(var(--or),transparent 0%,var(--or2));opacity:.9;box-shadow:0 0 10px var(--orglow)}
@@ -131,7 +131,7 @@ footer p{margin:0}
 footer .sig{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--text2)}
 
 @media (prefers-reduced-motion:no-preference){.alt{animation:in .3s ease both}@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}}
-@media (min-width:640px){h1{font-size:72px}.neon{width:150px;height:150px;right:20px}}
+@media (min-width:640px){h1{font-size:72px}.hero{padding-top:24px}.neon{width:150px;height:150px;right:20px;top:30px}}
 </style>
 </head>
 <body>
