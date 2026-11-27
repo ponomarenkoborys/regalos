@@ -22,7 +22,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{background:var(--bg)}
+html{background:var(--bg);overflow-x:hidden}
 body{background:var(--bg);color:var(--text);font-family:var(--f-body);font-size:16px;line-height:1.5;margin:0;-webkit-font-smoothing:antialiased;
   padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));padding-block:18px 48px;overflow-x:hidden}
 .wrap{max-width:580px;margin:0 auto;display:grid;gap:44px}
@@ -44,7 +44,7 @@ a{color:var(--or2)}
 .neon::after{content:"";position:absolute;inset:-40px;border-radius:50%;background:radial-gradient(circle,rgba(255,106,31,.18),transparent 65%)}
 @media (prefers-reduced-motion:no-preference){.neon i{animation:hum 4s ease-in-out infinite}@keyframes hum{0%,100%{opacity:1}48%{opacity:.86}50%{opacity:.98}52%{opacity:.82}}}
 .crumb{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
-h1{font-family:var(--f-serif);font-weight:400;font-size:clamp(46px,13.5vw,66px);line-height:.98;margin:0;letter-spacing:-.01em;max-width:9.5em}
+h1{font-family:var(--f-serif);font-weight:400;font-size:clamp(48px,15.5vw,76px);line-height:.98;margin:0;letter-spacing:-.01em;max-width:9.5em}
 h1 em{font-style:normal;color:var(--or)}
 .lead{margin:16px 0 0;color:var(--text2);font-size:15px;max-width:34ch}
 .ctas{display:flex;gap:16px;align-items:center;margin-top:22px;flex-wrap:wrap}
@@ -90,13 +90,13 @@ input:focus,select:focus{border-color:var(--or)}
 /* swaps */
 .stepper{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text2);flex-wrap:wrap}
 .stepper button{width:44px;height:44px;font:inherit;font-size:22px;line-height:1;border:1px solid var(--line2);border-radius:50%;background:var(--field);color:var(--or2);cursor:pointer}
-.stepper output{min-width:2.2ch;text-align:center;font-family:var(--f-serif);font-size:34px;line-height:1;color:var(--text)}
+.stepper output{min-width:2.2ch;text-align:center;font-weight:700;font-size:24px;line-height:1;color:var(--text);font-variant-numeric:tabular-nums}
 .orig{font-size:14px;margin:0;color:var(--text2)}
 .orig b{color:var(--text);font-variant-numeric:tabular-nums}
 .alts{display:grid;gap:10px}
 .alt{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
 .alt .q{font-weight:600;font-size:15.5px;min-width:0}
-.alt .q span{font-family:var(--f-serif);font-weight:400;font-size:26px;line-height:1;margin-right:6px;color:var(--or2)}
+.alt .q span{font-weight:700;font-size:19px;line-height:1;margin-right:5px;color:var(--or2);font-variant-numeric:tabular-nums}
 .alt .m{grid-column:1/-1;font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
 .alt .m b{color:var(--text2);font-weight:600}
 .pill{font-size:11px;font-weight:700;letter-spacing:.04em;padding:5px 9px;border-radius:999px;white-space:nowrap;border:1px solid var(--line2);color:var(--text2)}
@@ -131,7 +131,7 @@ footer p{margin:0}
 footer .sig{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--text2)}
 
 @media (prefers-reduced-motion:no-preference){.alt{animation:in .3s ease both}@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}}
-@media (min-width:640px){h1{font-size:72px}.hero{padding-top:24px}.neon{width:150px;height:150px;right:20px;top:30px}}
+@media (min-width:640px){h1{font-size:80px}.hero{padding-top:24px}.neon{width:150px;height:150px;right:20px;top:30px}}
 </style>
 </head>
 <body>
@@ -240,12 +240,12 @@ footer .sig{display:flex;justify-content:space-between;gap:10px;align-items:cent
 
   <section class="banner" aria-labelledby="h-pro">
     <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg></span>
-    <p class="kick">Proyecto Abdomen · 12 semanas</p>
+    <p class="kick">Proyecto Abdomen</p>
     <h2 id="h-pro">¿Y si lo hacemos juntos?</h2>
     <p>Estos números son tu punto de partida. En 2–3 semanas se ve cómo responde tu cuerpo y toca ajustarlos. Eso es lo que hago con la gente del Proyecto Abdomen: tu menú, tu entreno y una revisión cada semana.</p>
     <p>Escríbeme <b style="color:var(--text)">PROYECTO</b> por Instagram y te cuento cómo funciona.</p>
     <a class="btn" href="https://ig.me/m/borysentrenador" target="_blank" rel="noopener">Escribir PROYECTO <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <div class="tags"><span>Tu menú</span><span>Tu entreno</span><span>Revisión semanal</span></div>
+    <div class="tags"><span>12 semanas</span><span>Tu menú</span><span>Tu entreno</span><span>Revisión semanal</span></div>
   </section>
 
   <footer>
